@@ -8,3 +8,11 @@ public class CalculadoraTest {
         assertEquals(8, calc.potencia(2, 3));
     }
 }
+
+@Test
+    public void testPotenciaExponenteNegativo() {
+        Calculadora calc = new Calculadora();
+        assertThrows(IllegalArgumentException.class, () -> {
+            calc.potencia(2, -1);
+        });
+    }
