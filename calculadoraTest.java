@@ -16,3 +16,11 @@ public class CalculadoraTest {
             calc.potencia(2, -1);
         });
     }
+
+@Test
+    public void testPotenciaOverflow() {
+        Calculadora calc = new Calculadora();
+        assertThrows(ArithmeticException.class, () -> {
+            calc.potencia(10, 10); // 10^10 supera el límite de un int de 32 bits
+        });
+    }
